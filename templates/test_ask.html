@@ -3,39 +3,42 @@
 <head>
     <meta charset="utf-8">
     <title>Тестовые вычисления</title>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
-    <h2>Удвоение числа:</h2>
-    <input type="number" id="numInput1">
-    <button onclick="sendSum()">Удвоить</button>
-    <h3 id="resultBox1"></h3>
-    <hr>
-    <h2>Квадрат числа:</h2>
-    <input type="number" id="numInput2">
-    <button onclick="sendSquare()">Возвести в квадрат</button>
-    <h3 id="resultBox2"></h3>
-    <hr>
-    <h2>Вычитание половины суммы:</h2>
-    <input type="number" id="numInput3">
-    <button onclick="sendDig()">Вычитание половины суммы</button>
-    <h3 id="resultBox3"></h3>
-    <hr>
-    <h2>Корень из числа:</h2>
-    <input type="number" id="numInput4">
-    <button onclick="sendSqrt()">Корень из числа</button>
-    <h3 id="resultBox4"></h3>
-    <hr>
-    <h2>Текст из базы данных:</h2>
-    <h3 style="color: blue;">{{ .db_text }}</h3>
-    <hr>
-    
+<body class="center-page">
+
+    {{ template "_navbar.html" . }}
+
+    <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
+        <h2>Удвоение числа:</h2>
+        <input type="number" id="numInput1">
+        <button onclick="sendSum()">Удвоить</button>
+        <h3 id="resultBox1"></h3>
+        <hr>
+        <h2>Квадрат числа:</h2>
+        <input type="number" id="numInput2">
+        <button onclick="sendSquare()">Возвести в квадрат</button>
+        <h3 id="resultBox2"></h3>
+        <hr>
+        <h2>Вычитание половины суммы:</h2>
+        <input type="number" id="numInput3">
+        <button onclick="sendDig()">Вычитание половины суммы</button>
+        <h3 id="resultBox3"></h3>
+        <hr>
+        <h2>Корень из числа:</h2>
+        <input type="number" id="numInput4">
+        <button onclick="sendSqrt()">Корень из числа</button>
+        <h3 id="resultBox4"></h3>
+        <hr>
+        <h2>Текст из базы данных:</h2>
+        <h3 style="color: blue;">{{ .db_text }}</h3>
+    </div>
 
     <script>
         async function sendSum() {
             const num = document.getElementById('numInput1').value;
             const response = await fetch('/summary?num=' + num);
             const data = await response.json();
-            
             if (response.ok) {
                 document.getElementById('resultBox1').innerText = "Ответ: " + data.result;
             }
@@ -45,25 +48,24 @@
             const num = document.getElementById('numInput2').value;
             const response = await fetch('/square?num=' + num);
             const data = await response.json();
-            
             if (response.ok) {
                 document.getElementById('resultBox2').innerText = "Ответ: " + data.result;
             }
         }
+        
         async function sendDig() {
             const num = document.getElementById('numInput3').value;
             const response = await fetch('/dig?num=' + num);
             const data = await response.json();
-            
             if (response.ok) {
                 document.getElementById('resultBox3').innerText = "Ответ: " + data.result;
             }
         }
+        
         async function sendSqrt() {
             const num = document.getElementById('numInput4').value;
             const response = await fetch('/sqrt?num=' + num);
             const data = await response.json();
-            
             if (response.ok) {
                 document.getElementById('resultBox4').innerText = "Ответ: " + data.result;
             }

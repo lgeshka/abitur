@@ -8,6 +8,7 @@ import (
 
 func Run(addr string, db *sql.DB) {
 	r := gin.Default()
+	r.Static("/static", "./static")
 	r.LoadHTMLGlob("templates/*")
 	RunPage(r, db)
 	RunTestAsk(r, db)

@@ -25,17 +25,39 @@ func RunPage(r *gin.Engine, db *sql.DB) {
 	})
 
 	r.GET("/list_of_specialities", func(c *gin.Context) {
-		c.HTML(200, "list_of_specialities.html", nil)
+		specialities, err := storage.GetAllSpecialities(db)
+		if err != nil {
+			c.String(500, "Ошибка БД: %v", err)
+			return
+		}
+		c.HTML(200, "list_of_specialities.html", gin.H{
+			"specialities": specialities,
+		})
+	})
+
+	r.GET("/support", func(c *gin.Context) {
+		c.HTML(200, "support.html", nil)
 	})
 
 	r.GET("/test_ask", func(c *gin.Context) {
 		text, _ := storage.TestText(db)
-		c.HTML(200, "test_ask.html", nil)
-	})
-	r.GET("/test_request", func(c *gin.Context) {
-		text, _ := storage.TestText(db)
-		c.HTML(200, "test_request.html", gin.H{
+		c.HTML(200, "test_ask.html", gin.H{
 			"db_text": text,
+		})
+	})
+
+	r.GET("/test_request", func(c *gin.Context) {
+		c.HTML(200, "test_request.html", nil)
+	})
+
+	r.GET("/group_of_specialities", func(c *gin.Context) {
+		groups, err := storage.GetAllGroups(db)
+		if err != nil {
+			c.String(500, "Ошибка БД: %v", err)
+			return
+		}
+		c.HTML(200, "group_of_specialities.html", gin.H{
+			"groups": groups,
 		})
 	})
 }

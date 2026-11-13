@@ -2,27 +2,59 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>Список специалностей</title>
-    <style>
-        /* Стили для центрирования */
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh; /* Высота на весь экран */
-            display: flex; /* Включаем Flexbox */
-            justify-content: center; /* Центрируем по горизонтали */
-            align-items: center; /* Центрируем по вертикали */
-            background-color: #f0f0f0; /* Светло-серый фон (по желанию) */
-            font-family: sans-serif;
-        }
-
-        h1 {
-            font-size: 48px;
-            color: #333;
-        }
-    </style>
+    <title>Список направлений</title>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
-    <h1>Пустота</h1>
+<body class="center-page">
+
+    {{ template "_navbar.html" . }}
+
+    <div class="center-content-top">
+        <h1>Направления подготовки</h1>
+        
+        <div class="layout-grid">
+            
+            <aside class="info-card">
+                <h3>Уровни образования</h3>
+                
+                <div class="info-block">
+                    <h4>Базовое высшее</h4>
+                    <p>Это бывший <strong>бакалавриат</strong>.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>Специализированное высшее</h4>
+                    <p>Это бывшая <strong>магистратура</strong>.</p>
+                </div>
+            </aside>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Код</th>
+                            <th>Название направления</th>
+                            <th>Уровень образования</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ range .specialities }}
+                        <tr>
+                            <td>{{ .Code }}</td>
+                            <td>{{ .Name }}</td>
+                            <td>{{ .LevelName }}</td>
+                        </tr>
+                        {{ else }}
+                        <tr>
+                            <td colspan="3" style="text-align: center;">В базе нет данных</td>
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
 </body>
 </html>

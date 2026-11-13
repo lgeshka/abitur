@@ -47,7 +47,7 @@ func RunTestAsk(r *gin.Engine, db *sql.DB) {
 		text, _ := storage.TestText(db)
 		c.JSON(200, gin.H{"text": text})
 	})
-	r.GET("/find", func(c *gin.Context) {
+	r.GET("/find-by-id", func(c *gin.Context) {
 		var text string
 		idStr := c.Query("id")
 		if idStr != "" {
@@ -56,6 +56,6 @@ func RunTestAsk(r *gin.Engine, db *sql.DB) {
 				text, _ = storage.GetItem(db, id)
 			}
 		}
-		c.HTML(200, "find.html", gin.H{"text": text, "id": idStr})
+		c.HTML(200, "test_request.html", gin.H{"text": text, "id": idStr})
 	})
 }
