@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Тестовые запросы</title>
+</head>
+<body>
+    <h2>Поиск строки в БД по ID</h2>
+    
+    <!-- Форма отправляет GET-запрос на /find -->
+    <form action="/find" method="get">
+        <input type="number" name="id" placeholder="Введите ID" value="{{ .id }}">
+        <button type="submit">Найти</button>
+    </form>
+
+    <hr>
+
+    <!-- Если текст есть, выводим его -->
+    {{ if .text }}
+        <h3 style="color: green;">Результат: {{ .text }}</h3>
+    {{ else if .id }}
+        <h3 style="color: red;">Ничего не найдено</h3>
+    {{ end }}
+
+</body>
+</html>

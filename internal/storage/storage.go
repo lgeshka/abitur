@@ -13,12 +13,3 @@ func ConnectToDB(dsn string) (*sql.DB, error) {
 	}
 	return db, nil
 }
-
-func TestText(db *sql.DB) (string, error) {
-	var text string
-	err := db.QueryRow("SELECT text FROM test LIMIT 1").Scan(&text)
-	if err != nil {
-		return "", err
-	}
-	return text, nil
-}
