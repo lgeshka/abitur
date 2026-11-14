@@ -13,7 +13,6 @@ body {
     background-color: #ffffff;
     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
     padding: 15px 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -113,9 +112,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 10px 20px;
+    padding: 40px 20px;
     width: 100%;
     box-sizing: border-box;
+}
+
+.center-content-top h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
 .layout-grid {
@@ -124,7 +130,7 @@ body {
     gap: 30px;
     width: 100%;
     max-width: 1300px;
-    margin: 20px auto 0 auto;
+    margin: 0 auto;
     align-items: start;
 }
 
@@ -199,38 +205,25 @@ body {
 }
 
 .search-form-top {
-    display: grid;
-    grid-template-columns: 1fr 200px; 
-    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     width: 100%;
     margin-bottom: 20px;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    box-sizing: border-box;
 }
 
-.filter-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-/* Строка поиска */
 .search-form-top input[type="text"] {
+    flex: 1 1 100%;
     padding: 12px 15px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 16px;
     outline: none;
     transition: border-color 0.3s;
-    width: 100%;
-    box-sizing: border-box;
 }
 
-/* Выпадающие списки */
 .search-form-top select {
+    flex: 1 1 calc(50% - 5px);
     padding: 12px 15px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -239,12 +232,6 @@ body {
     outline: none;
     cursor: pointer;
     transition: border-color 0.3s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.search-form-top select[name="group"] {
-    grid-column: 1 / -1;
 }
 
 .search-form-top input[type="text"]:focus,
@@ -253,8 +240,8 @@ body {
 }
 
 .search-form-top button {
-    height: 100%; 
-    padding: 0 20px;
+    flex: 1 1 100%;
+    padding: 12px 30px;
     background-color: #3498db;
     color: white;
     border: none;
@@ -263,13 +250,67 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: background 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .search-form-top button:hover {
     background-color: #2980b9;
+}
+
+.search-form-univ {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 1300px;
+    margin-bottom: 10px;
+}
+
+.search-form-univ input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-form-univ input[type="text"]:focus {
+    border-color: #3498db;
+}
+
+.search-form-univ button {
+    padding: 12px 30px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-form-univ button:hover {
+    background-color: #2980b9;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 1300px;
+    height: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    z-index: 1;
 }
 
 @media (max-width: 900px) {
@@ -295,10 +336,6 @@ body {
     }
 
     .search-form-top {
-        grid-template-columns: 1fr;
-    }
-
-    .filter-inputs {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 }

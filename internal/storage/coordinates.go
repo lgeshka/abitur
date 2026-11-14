@@ -3,9 +3,9 @@ package storage
 import "database/sql"
 
 type Coordinate struct {
-	Latitude  float64
-	Longitude float64
-	Address   sql.NullString
+	Latitude  float64        `json:"Latitude"`
+	Longitude float64        `json:"Longitude"`
+	Address   sql.NullString `json:"Address"`
 }
 
 func GetAllCoordinates(db *sql.DB) ([]Coordinate, error) {

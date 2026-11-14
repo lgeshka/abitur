@@ -5,71 +5,38 @@
     <title>Карта ВУЗов</title>
     <link rel="stylesheet" href="/static/css/style.css">
     
-    <!-- Подключаем Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <style>
-        #map {
-            width: 100%;
-            height: 600px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            background-color: #ddd; /* Серый фон, чтобы видеть границы карты */
-        }
-        .map-container {
-            max-width: 1300px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body class="center-page">
     {{ template "_navbar.html" . }}
 
-    <div class="center-content-top">
-        <h1>Карта ВУЗов</h1>
-        
-        <!-- ОТЛАДКА: Выводим координаты текстом, чтобы точно знать, что они есть -->
-        <div style="background: white; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-            <strong>Данные из базы:</strong>
-            <ul>
-            {{ range .coordinates }}
-                <li>Широта: {{ .Latitude }}, Долгота: {{ .Longitude }}, Адрес: {{ .Address.String }}</li>
-            {{ else }}
-                <li style="color: red;">Данные из базы не пришли! (Пустой массив)</li>
-            {{ end }}
-            </ul>
-        </div>
-
+    <div class="center-content-top">      
         <div class="map-container">
             <div id="map"></div>
         </div>
     </div>
 
     <script>
-        // 1. Инициализируем карту (центр Москвы)
         var map = L.map('map').setView([55.7558, 37.6173], 10);
 
-        // 2. Слой карты (используем CartoDB Voyager - он обычно не блокируется)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '© OpenStreetMap © CartoDB',
-            maxZoom: 19
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // 3. Добавляем маркеры из базы
-        {{ range $coord := .coordinates }}
-            // Проверяем, что координаты не нулевые, чтобы маркер не улетел в океан
-            if ({{ $coord.Latitude }} !== 0 && {{ $coord.Longitude }} !== 0) {
-                var marker = L.marker([{{ $coord.Latitude }}, {{ $coord.Longitude }}]).addTo(map);
-                
-                {{ if $coord.Address.Valid }}
-                    marker.bindPopup("{{ $coord.Address.String }}");
-                {{ else }}
-                    marker.bindPopup("Адрес не указан");
-                {{ end }}
-            }
-        {{ end }}
+        var coordsData = {{ .coordinates }};
+
+        if (coordsData && coordsData.length > 0) {
+            coordsData.forEach(function(item) {
+                if (item.Latitude !== 0 && item.Longitude !== 0) {
+                    var marker = L.marker([item.Latitude, item.Longitude]).addTo(map);
+                    if (item.Address && item.Address.Valid) {
+                        marker.bindPopup(item.Address.String);
+                    }
+                }
+            });
+        }
     </script>
 </body>
 </html>
