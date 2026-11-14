@@ -108,59 +108,6 @@ body {
     text-align: center;
 }
 
-.numbered-list {
-    list-style-type: decimal;
-    padding-left: 20px;
-    margin: 0;
-    font-size: 18px;
-    color: #444;
-    line-height: 1.8;
-    text-align: left;
-    display: inline-block;
-}
-
-.numbered-list li {
-    margin-bottom: 10px;
-    padding-left: 10px;
-}
-
-.table-container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.data-table th, .data-table td {
-    padding: 15px 20px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.data-table th {
-    background-color: #3498db;
-    color: white;
-    font-weight: 600;
-    font-size: 16px;
-}
-
-.data-table tr:hover {
-    background-color: #f8f9fa;
-}
-
-.data-table td {
-    color: #333;
-    font-size: 16px;
-}
-
 .center-content-top {
     flex: 1;
     display: flex;
@@ -224,6 +171,106 @@ body {
     width: 100%;
 }
 
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.data-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.data-table td {
+    color: #333;
+    font-size: 16px;
+}
+
+.search-form-top {
+    display: grid;
+    grid-template-columns: 1fr 200px; 
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.filter-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Строка поиска */
+.search-form-top input[type="text"] {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Выпадающие списки */
+.search-form-top select {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.search-form-top select[name="group"] {
+    grid-column: 1 / -1;
+}
+
+.search-form-top input[type="text"]:focus,
+.search-form-top select:focus {
+    border-color: #3498db;
+}
+
+.search-form-top button {
+    height: 100%; 
+    padding: 0 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-form-top button:hover {
+    background-color: #2980b9;
+}
 
 @media (max-width: 900px) {
     .nav-container {
@@ -237,5 +284,21 @@ body {
     .nav-item {
         font-size: 14px;
         padding: 8px 10px;
+    }
+    
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-card {
+        position: static;
+    }
+
+    .search-form-top {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-inputs {
+        grid-template-columns: 1fr;
     }
 }

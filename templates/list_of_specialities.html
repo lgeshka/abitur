@@ -10,47 +10,85 @@
     {{ template "_navbar.html" . }}
 
     <div class="center-content-top">
-        <h1>Направления подготовки</h1>
-        
+      
         <div class="layout-grid">
             
             <aside class="info-card">
                 <h3>Уровни образования</h3>
-                
+                <div class="info-block">
+                    <h4>Новые изменения в системе</h4>
+                    <p style="margin-bottom: 10px;">
+                        С 1 сентября 2026 года в России стартует масштабный этап перехода на новую национальную систему высшего образования.
+                    </p>
+                    <p style="margin-bottom: 10px;">
+                        Привычные форматы <strong>«бакалавриат»</strong> и <strong>«магистратура»</strong> постепенно заменяются новыми уровнями подготовки.
+                    </p>
+                </div>
                 <div class="info-block">
                     <h4>Базовое высшее</h4>
                     <p>Это бывший <strong>бакалавриат</strong>.</p>
+                    <p>Первый этап обучения в ВУЗе </p>
+                    <p>Время обучения состовляет </p>
+                    <p>от <strong>4 </strong>до <strong> 6</strong> лет </p>
                 </div>
 
                 <div class="info-block">
                     <h4>Специализированное высшее</h4>
                     <p>Это бывшая <strong>магистратура</strong>.</p>
+                    <p>Второй этап обучения в ВУЗе </p>                   
+                    <p>Время обучения состовляет </p>
+                    <p>от <strong>1 </strong>до <strong> 3</strong> лет </p>
                 </div>
             </aside>
 
-            <div class="table-wrapper">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Код</th>
-                            <th>Название направления</th>
-                            <th>Уровень образования</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{ range .specialities }}
-                        <tr>
-                            <td>{{ .Code }}</td>
-                            <td>{{ .Name }}</td>
-                            <td>{{ .LevelName }}</td>
-                        </tr>
-                        {{ else }}
-                        <tr>
-                            <td colspan="3" style="text-align: center;">В базе нет данных</td>
-                        </tr>
-                        {{ end }}
-                    </tbody>
-                </table>
+            <div>
+                <form method="GET" action="/list_of_specialities" class="search-form-top">
+                    
+                    <div class="filter-inputs">
+                        <input type="text" name="search" placeholder="Код или название" value="{{ .searchQuery }}">
+                        
+                        <select name="level">
+                            <option value="">Все уровни</option>
+                            {{ range .levels }}
+                                <option value="{{ .ID }}" {{ if eq (index $.levelStrMap .ID) $.selectedLevel }}selected{{ end }}>{{ .Name }}</option>
+                            {{ end }}
+                        </select>
+
+                        <select name="group">
+                            <option value="">Все группы</option>
+                            {{ range .groups }}
+                                <option value="{{ .ID }}" {{ if eq (index $.groupStrMap .ID) $.selectedGroup }}selected{{ end }}>{{ .ID }} - {{ .Name }}</option>
+                            {{ end }}
+                        </select>
+                    </div>
+
+                    <button type="submit">Поиск</button>
+                </form>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Код</th>
+                                <th>Название направления</th>
+                                <th>Уровень образования</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{ range .specialities }}
+                            <tr>
+                                <td>{{ .Code }}</td>
+                                <td>{{ .Name }}</td>
+                                <td>{{ .LevelName }}</td>
+                            </tr>
+                            {{ else }}
+                            <tr>
+                                <td colspan="3" style="text-align: center;">По вашему запросу ничего не найдено</td>
+                            </tr>
+                            {{ end }}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         </div>

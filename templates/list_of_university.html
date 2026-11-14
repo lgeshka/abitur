@@ -4,13 +4,68 @@
     <meta charset="utf-8">
     <title>Список учебных заведений</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .data-table th, 
+        .data-table td {
+            text-align: center;
+        }
+    </style>
 </head>
 <body class="center-page">
 
     {{ template "_navbar.html" . }}
 
-    <div style="display: flex; justify-content: center; align-items: center; height: 80vh;">
-        <h1 style="font-family: sans-serif; color: #333;">Пустота</h1>
+    <div class="center-content-top">
+       
+        <div class="layout-grid">
+            <aside class="info-card">
+                <h3>Информация</h3>
+                
+                <div class="info-block">
+                    <h4>Здесь пока ничего нет :)</h4>
+                </div>
+            </aside>
+
+            <!-- ПРАВАЯ КОЛОНКА: Поиск + Таблица -->
+            <div>
+                <form method="GET" action="/list_of_university" class="search-form-top">
+                    <input type="text" name="search" placeholder="Введите полное название или аббревиатуру" value="{{ .searchQuery }}">
+                    <button type="submit" style="width: auto; flex: 0 0 auto; margin-top: 0;">Поиск</button>
+                </form>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 250px;">Короткое название</th>
+                                <th>Полное название</th>
+                                <th style="width: 300px;">Сайт</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{ range .vuzs }}
+                            <tr>
+                                <td><strong>{{ .ShortName }}</strong></td>
+                                <td>{{ .FullName }}</td>
+                                <td>
+                                    {{ if .URL }}
+                                        <a href="{{ .URL }}" target="_blank" style="color: #3498db; text-decoration: none;">{{ .URL }}</a>
+                                    {{ else }}
+                                        —
+                                    {{ end }}
+                                </td>
+                            </tr>
+                            {{ else }}
+                            <tr>
+                                <td colspan="3" style="text-align: center;">По вашему запросу ничего не найдено</td>
+                            </tr>
+                            {{ end }}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
     </div>
 
 </body>
