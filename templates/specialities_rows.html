@@ -1,0 +1,11 @@
+{{ range .specialities }}
+<tr>
+    <td>{{ .Code }}</td>
+    <td>{{ .Name }}</td>
+    <td>{{ .LevelName }}</td>
+</tr>
+{{ else }}
+<tr>
+    <td colspan="3" style="text-align: center;">По вашему запросу ничего не найдено</td>
+</tr>
+{{ end }}

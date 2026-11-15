@@ -3,7 +3,69 @@
 <head>
     <meta charset="utf-8">
     <title>Список направлений</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+        .search-form-top {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+            width: calc(100% - 100px) !important;
+            margin: 0 auto 20px auto !important;
+        }
+
+        .row-top {
+            display: flex !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+
+        .row-top input[type="text"] {
+            flex: 0 0 calc(70% - 5px) !important;
+            width: calc(70% - 5px) !important;
+            max-width: calc(70% - 5px) !important;
+        }
+
+        .row-top select {
+            flex: 0 0 calc(30% - 5px) !important;
+            width: calc(30% - 5px) !important;
+            max-width: calc(30% - 5px) !important;
+        }
+
+        .row-bottom {
+            display: flex !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+
+        .row-bottom select {
+            flex: 0 0 calc(80% - 5px) !important;
+            width: calc(80% - 5px) !important;
+            max-width: calc(80% - 5px) !important;
+        }
+
+        .row-bottom button {
+            flex: 0 0 calc(20% - 5px) !important;
+            width: calc(20% - 5px) !important;
+            max-width: calc(20% - 5px) !important;
+        }
+
+        @media (max-width: 900px) {
+            .search-form-top {
+                width: 100% !important;
+            }
+            .row-top, .row-bottom {
+                flex-direction: column !important;
+            }
+            .row-top input[type="text"],
+            .row-top select,
+            .row-bottom select,
+            .row-bottom button {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
 </head>
 <body class="center-page">
 
@@ -27,42 +89,43 @@
                 <div class="info-block">
                     <h4>Базовое высшее</h4>
                     <p>Это бывший <strong>бакалавриат</strong>.</p>
-                    <p>Первый этап обучения в ВУЗе </p>
-                    <p>Время обучения состовляет </p>
-                    <p>от <strong>4 </strong>до <strong> 6</strong> лет </p>
+                    <p>Первый этап обучения в ВУЗе</p>
+                    <p>Время обучения составляет</p>
+                    <p>от <strong>4</strong> до <strong>6</strong> лет</p>
                 </div>
 
                 <div class="info-block">
                     <h4>Специализированное высшее</h4>
-                    <p>Это бывшая <strong>магистратура</strong>.</p>
-                    <p>Второй этап обучения в ВУЗе </p>                   
-                    <p>Время обучения состовляет </p>
-                    <p>от <strong>1 </strong>до <strong> 3</strong> лет </p>
+                    <p>Это бывший <strong>магистратура</strong>.</p>
+                    <p>Второй этап обучения в ВУЗе</p>                   
+                    <p>Время обучения составляет</p>
+                    <p>от <strong>1</strong> до <strong>3</strong> лет</p>
                 </div>
             </aside>
 
             <div>
-                <form method="GET" action="/list_of_specialities" class="search-form-top">
-                    
-                    <div class="filter-inputs">
-                        <input type="text" name="search" placeholder="Код или название" value="{{ .searchQuery }}">
+                <form id="filter-form" class="search-form-top">
+                    <div class="row-top">
+                        <input type="text" id="searchInput" name="search" placeholder="Код или название" value="{{ .searchQuery }}">
                         
-                        <select name="level">
+                        <select id="levelSelect" name="level">
                             <option value="">Все уровни</option>
                             {{ range .levels }}
                                 <option value="{{ .ID }}" {{ if eq (index $.levelStrMap .ID) $.selectedLevel }}selected{{ end }}>{{ .Name }}</option>
                             {{ end }}
                         </select>
-
-                        <select name="group">
+                    </div>
+                    
+                    <div class="row-bottom">
+                        <select id="groupSelect" name="group">
                             <option value="">Все группы</option>
                             {{ range .groups }}
                                 <option value="{{ .ID }}" {{ if eq (index $.groupStrMap .ID) $.selectedGroup }}selected{{ end }}>{{ .ID }} - {{ .Name }}</option>
                             {{ end }}
                         </select>
-                    </div>
 
-                    <button type="submit">Поиск</button>
+                        <button type="submit">Поиск</button>
+                    </div>
                 </form>
 
                 <div class="table-wrapper">
@@ -74,7 +137,7 @@
                                 <th>Уровень образования</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="specialities-table-body">
                             {{ range .specialities }}
                             <tr>
                                 <td>{{ .Code }}</td>
@@ -94,5 +157,42 @@
         </div>
     </div>
 
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const groupSelect = document.getElementById('groupSelect');
+        const levelSelect = document.getElementById('levelSelect');
+        const tableBody = document.getElementById('specialities-table-body');
+        const form = document.getElementById('filter-form');
+
+        let timeout = null;
+
+        function fetchSpecialities() {
+            const query = searchInput.value;
+            const group = groupSelect.value;
+            const level = levelSelect.value;
+
+            const url = `/api/specialities-search?search=${encodeURIComponent(query)}&group=${group}&level=${level}`;
+
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    tableBody.innerHTML = html;
+                })
+                .catch(err => console.error('Ошибка:', err));
+        }
+
+        searchInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(fetchSpecialities, 300);
+        });
+
+        groupSelect.addEventListener('change', fetchSpecialities);
+        levelSelect.addEventListener('change', fetchSpecialities);
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetchSpecialities();
+        });
+    </script>
 </body>
 </html>

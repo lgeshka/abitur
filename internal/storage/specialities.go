@@ -3,6 +3,7 @@ package storage
 import (
 	"database/sql"
 	"fmt"
+	"strings"
 )
 
 type FieldOfStudy struct {
@@ -32,9 +33,21 @@ func GetAllSpecialities(db *sql.DB, search, groupID, levelID string) ([]FieldOfS
 	argCount := 1
 
 	if search != "" {
-		query += fmt.Sprintf(` AND (f."Код" ILIKE $%d OR f."Название" %% $%d) `, argCount, argCount)
-		args = append(args, "%"+search+"%")
-		argCount++
+		// Экранируем %, чтобы не сломать SQL
+		safeSearch := strings.ReplaceAll(search, "%", "\\%")
+		safeSearch = strings.ReplaceAll(safeSearch, "_", "\\_")
+
+		// $1 - для ILIKE (%search%), $2 - для триграмм (search)
+		query += fmt.Sprintf(`
+			AND (
+				f."Код" ILIKE $%d OR 
+				f."Название" ILIKE $%d OR
+				f."Код" %% $%d OR 
+				f."Название" %% $%d
+			) `, argCount, argCount, argCount+1, argCount+1)
+
+		args = append(args, "%"+safeSearch+"%", safeSearch)
+		argCount += 2
 	}
 
 	if groupID != "" {

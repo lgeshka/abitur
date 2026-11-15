@@ -26,23 +26,23 @@
                 </div>
             </aside>
 
-            <!-- ПРАВАЯ КОЛОНКА: Поиск + Таблица -->
             <div>
-                <form method="GET" action="/list_of_university" class="search-form-top">
-                    <input type="text" name="search" placeholder="Введите полное название или аббревиатуру" value="{{ .searchQuery }}">
-                    <button type="submit" style="width: auto; flex: 0 0 auto; margin-top: 0;">Поиск</button>
+                <form class="search-form-univ" onsubmit="return false;">
+                    <input type="text" id="searchInput" name="search" placeholder="Введите полное название или аббревиатуру" value="{{ .searchQuery }}">
+                    <button type="submit">Поиск</button>
                 </form>
 
                 <div class="table-wrapper">
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th style="width: 250px;">Короткое название</th>
+                                <th style="width: 200px;">Короткое название</th>
                                 <th>Полное название</th>
-                                <th style="width: 300px;">Сайт</th>
+                                <th style="width: 200px;">Сайт</th>
+                                <th style="width: 150px;"></th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="vuzs-table-body">
                             {{ range .vuzs }}
                             <tr>
                                 <td><strong>{{ .ShortName }}</strong></td>
@@ -54,10 +54,15 @@
                                         —
                                     {{ end }}
                                 </td>
+                                <td>
+                                    <a href="/vuz/{{ .ID }}" style="color: #3498db; text-decoration: none; font-weight: bold;">
+                                        Подробнее
+                                    </a>
+                                </td>
                             </tr>
                             {{ else }}
                             <tr>
-                                <td colspan="3" style="text-align: center;">По вашему запросу ничего не найдено</td>
+                                <td colspan="4" style="text-align: center;">По вашему запросу ничего не найдено</td>
                             </tr>
                             {{ end }}
                         </tbody>
@@ -68,5 +73,23 @@
         </div>
     </div>
 
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const tableBody = document.getElementById('vuzs-table-body');
+        
+        let timeout = null;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(function() {
+                const query = searchInput.value;
+                fetch('/api/vuzs-search?search=' + encodeURIComponent(query))
+                    .then(response => response.text())
+                    .then(html => {
+                        tableBody.innerHTML = html;
+                    })
+                    .catch(err => console.error('Ошибка:', err));
+            }, 300);
+        });
+    </script>
 </body>
 </html>

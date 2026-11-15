@@ -95,4 +95,51 @@ func RunPage(r *gin.Engine, db *sql.DB) {
 	r.GET("/test_request", func(c *gin.Context) {
 		c.HTML(200, "test_request.html", nil)
 	})
+
+	r.GET("/api/vuzs-search", func(c *gin.Context) {
+		searchQuery := c.Query("search")
+		vuzs, err := storage.GetAllVuzs(db, searchQuery)
+		if err != nil {
+			c.String(500, "Ошибка БД: %v", err)
+			return
+		}
+		c.HTML(200, "vuzs_rows.html", gin.H{
+			"vuzs": vuzs,
+		})
+	})
+
+	r.GET("/api/specialities-search", func(c *gin.Context) {
+		searchQuery := c.Query("search")
+		groupId := c.Query("group")
+		levelId := c.Query("level")
+
+		specialities, err := storage.GetAllSpecialities(db, searchQuery, groupId, levelId)
+		if err != nil {
+			c.String(500, "Ошибка БД: %v", err)
+			return
+		}
+
+		c.HTML(200, "specialities_rows.html", gin.H{
+			"specialities": specialities,
+		})
+	})
+
+	r.GET("/vuz/:id", func(c *gin.Context) {
+		idStr := c.Param("id")
+		id, err := strconv.Atoi(idStr)
+		if err != nil {
+			c.String(400, "Неверный ID вуза")
+			return
+		}
+
+		vuz, err := storage.GetVuzByID(db, id)
+		if err != nil {
+			c.String(404, "Вуз не найден")
+			return
+		}
+
+		c.HTML(200, "vuz.html", gin.H{
+			"vuz": vuz,
+		})
+	})
 }

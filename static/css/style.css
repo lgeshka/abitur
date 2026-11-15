@@ -126,7 +126,7 @@ body {
 
 .layout-grid {
     display: grid;
-    grid-template-columns: 300px 1fr; 
+    grid-template-columns: 300px minmax(0, 1fr); 
     gap: 30px;
     width: 100%;
     max-width: 1300px;
@@ -206,32 +206,56 @@ body {
 
 .search-form-top {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 12px;
+    width: calc(100% - 100px);
+    margin: 0 auto 20px auto;
+}
+
+.row-top {
+    display: flex;
     gap: 10px;
     width: 100%;
-    margin-bottom: 20px;
 }
 
-.search-form-top input[type="text"] {
-    flex: 1 1 100%;
-    padding: 12px 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.3s;
+.row-top input[type="text"] {
+    flex: 0 0 calc(70% - 5px);
+    width: calc(70% - 5px);
 }
 
+.row-top select {
+    flex: 0 0 calc(30% - 5px);
+    width: calc(30% - 5px);
+}
+
+.row-bottom {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.row-bottom select {
+    flex: 0 0 calc(80% - 5px);
+    width: calc(80% - 5px);
+}
+
+.row-bottom button {
+    flex: 0 0 calc(20% - 5px);
+    width: calc(20% - 5px);
+}
+
+.search-form-top input[type="text"],
 .search-form-top select {
-    flex: 1 1 calc(50% - 5px);
     padding: 12px 15px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 16px;
     background-color: white;
     outline: none;
-    cursor: pointer;
     transition: border-color 0.3s;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
+    min-width: 0;
 }
 
 .search-form-top input[type="text"]:focus,
@@ -240,8 +264,7 @@ body {
 }
 
 .search-form-top button {
-    flex: 1 1 100%;
-    padding: 12px 30px;
+    padding: 12px 15px;
     background-color: #3498db;
     color: white;
     border: none;
@@ -250,6 +273,10 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 .search-form-top button:hover {
@@ -260,8 +287,7 @@ body {
     display: flex;
     gap: 10px;
     width: 100%;
-    max-width: 1300px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 .search-form-univ input[type="text"] {
@@ -272,6 +298,7 @@ body {
     font-size: 16px;
     outline: none;
     transition: border-color 0.3s;
+    box-sizing: border-box;
 }
 
 .search-form-univ input[type="text"]:focus {
@@ -288,6 +315,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: background 0.3s;
+    white-space: nowrap;
 }
 
 .search-form-univ button:hover {
@@ -336,6 +364,18 @@ body {
     }
 
     .search-form-top {
+        width: 100%;
+    }
+
+    .row-top, .row-bottom {
         flex-direction: column;
+    }
+
+    .row-top input[type="text"],
+    .row-top select,
+    .row-bottom select,
+    .row-bottom button {
+        flex: 1 1 100%;
+        width: 100%;
     }
 }
